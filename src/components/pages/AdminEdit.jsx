@@ -511,7 +511,7 @@ const AdminEdit = ({ isNewPost = false }) => {
                                 <img
                                   src={src}
                                   alt={alt}
-                                  className="w-full rounded-lg shadow-lg"
+                                  className="block mx-auto w-auto max-w-full max-h-[60vh] md:max-h-[70vh] object-contain shadow-lg"
                                 />
                                 {alt && (
                                   <p className="text-center text-sm text-muted-foreground mt-2">

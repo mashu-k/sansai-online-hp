@@ -318,9 +318,13 @@ const BlogPost = ({ initialPost = null }) => {
                           {children}
                         </h4>
                       ),
-                      p: ({ children, ...props }) => {
+                      p: ({ node, children, ...props }) => {
                         // 画像が含まれている場合は、pタグをdivに変更
+                        // （img はカスタム描画で <div> を返すため、<p> のままだと hydration エラーになる）
                         if (
+                          node?.children?.some(
+                            (child) => child.tagName === "img"
+                          ) ||
                           React.Children.toArray(children).some(
                             (child) =>
                               React.isValidElement(child) &&
@@ -390,10 +394,13 @@ const BlogPost = ({ initialPost = null }) => {
                       ),
                       img: ({ src, alt }) => (
                         <div className="my-8">
+                          {/* 縦長写真が画面を占領しないよう高さを上限で抑え、横長はそのまま幅いっぱい */}
                           <img
                             src={src}
                             alt={alt}
-                            className="w-full rounded-lg shadow-lg border border-border/30"
+                            loading="lazy"
+                            decoding="async"
+                            className="block mx-auto w-auto max-w-full max-h-[60vh] md:max-h-[70vh] object-contain shadow-lg border border-border/30"
                           />
                           {alt && (
                             <div className="text-center text-sm text-muted-foreground mt-3 italic">
